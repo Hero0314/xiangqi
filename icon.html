@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><style>body{margin:0}</style></head>
+<body>
+<canvas id="icon" width="512" height="512"></canvas>
+<script>
+  const c = document.getElementById('icon').getContext('2d');
+  /* 木底方角 + 圆形棋子 */
+  const bg = c.createLinearGradient(0, 0, 512, 512);
+  bg.addColorStop(0, '#a97b42');
+  bg.addColorStop(1, '#8e5f2e');
+  c.fillStyle = bg;
+  c.fillRect(0, 0, 512, 512);
+  /* 木纹 */
+  for (let i = 0; i < 30; i++) {
+    const y0 = Math.random() * 512;
+    c.beginPath();
+    c.moveTo(0, y0);
+    for (let x = 0; x <= 512; x += 32) c.lineTo(x, y0 + Math.sin(x / 90 + i) * 9);
+    c.strokeStyle = 'rgba(110,72,35,' + (0.05 + Math.random() * 0.08) + ')';
+    c.lineWidth = 1 + Math.random() * 2;
+    c.stroke();
+  }
+  /* 棋子 */
+  const grad = c.createRadialGradient(196, 176, 40, 256, 256, 230);
+  grad.addColorStop(0, '#fdf3d7');
+  grad.addColorStop(0.55, '#efd9a4');
+  grad.addColorStop(0.92, '#dfc084');
+  grad.addColorStop(1, '#c9a765');
+  c.fillStyle = grad;
+  c.beginPath();
+  c.arc(256, 256, 226, 0, Math.PI * 2);
+  c.fill();
+  c.strokeStyle = '#a44a3a';
+  c.lineWidth = 18;
+  c.beginPath(); c.arc(256, 256, 206, 0, Math.PI * 2); c.stroke();
+  c.lineWidth = 9;
+  c.beginPath(); c.arc(256, 256, 176, 0, Math.PI * 2); c.stroke();
+  c.fillStyle = '#b03a2e';
+  c.font = '260px "Kaiti SC","STKaiti","BiauKai","KaiTi",serif';
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.fillText('帅', 256, 272);
+</script>
+</body>
+</html>

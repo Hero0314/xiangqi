@@ -1,0 +1,193 @@
+/* ============================================================
+ * 样式：宣纸质感背景 / 竖屏手机布局 / iPhone safe-area 适配
+ * ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+body {
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: #3d2b16;
+  background-color: #f3ecd8;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 251, 238, 0.9), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(226, 208, 170, 0.7), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.45 0 0 0 0 0.3 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#app {
+  height: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ---------- 顶栏 ---------- */
+#topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top) + 10px) 16px 8px;
+}
+
+#title {
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #7a3b28;
+  letter-spacing: 6px;
+}
+
+#status {
+  font-size: 13px;
+  color: #8a6d4b;
+}
+
+/* ---------- 棋盘 ---------- */
+#board-wrap {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+
+#board {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* ---------- 控制栏 ---------- */
+#controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px calc(env(safe-area-inset-bottom) + 12px);
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid #b08d5b;
+  background: linear-gradient(#fbf2dc, #f0dfba);
+  color: #6b4a26;
+  font-size: 15px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(90, 60, 25, 0.25);
+  cursor: pointer;
+}
+
+.btn:active {
+  background: linear-gradient(#f0dfba, #e5d0a4);
+  transform: translateY(1px);
+}
+
+.btn.primary {
+  background: linear-gradient(#a5502f, #8e3f24);
+  border-color: #7d351d;
+  color: #fdf3dc;
+  font-weight: 600;
+}
+
+.btn.primary:active {
+  background: linear-gradient(#8e3f24, #7d351d);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+}
+
+.seg {
+  flex: 1;
+  display: flex;
+  border: 1px solid #b08d5b;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f0e5c8;
+}
+
+.seg-btn {
+  flex: 1;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #8a6d4b;
+  font-size: 14px;
+  padding: 9px 0;
+  cursor: pointer;
+}
+
+.seg-btn.active {
+  background: linear-gradient(#c8a35d, #b08d4a);
+  color: #fff8e8;
+  font-weight: 600;
+}
+
+/* ---------- 结算弹层 ---------- */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(40, 26, 12, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+#result-card {
+  background: linear-gradient(#fbf3df, #f1e3c2);
+  border: 1px solid #b08d5b;
+  border-radius: 16px;
+  padding: 30px 36px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(30, 18, 6, 0.45);
+  max-width: 78vw;
+}
+
+#result-title {
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #7a3b28;
+  margin-bottom: 8px;
+}
+
+#result-sub {
+  font-size: 14px;
+  color: #8a6d4b;
+  margin-bottom: 20px;
+}
+
+/* ---------- Toast ---------- */
+#toast {
+  position: fixed;
+  left: 50%;
+  top: 30%;
+  transform: translateX(-50%);
+  background: rgba(60, 30, 12, 0.82);
+  color: #fdf0d5;
+  font-family: "Kaiti SC", "STKaiti", "KaiTi", serif;
+  font-size: 20px;
+  letter-spacing: 4px;
+  padding: 10px 26px;
+  border-radius: 24px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}

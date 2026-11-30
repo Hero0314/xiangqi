@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="中国象棋">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#f3ecd8">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <title>中国象棋 · 离线版</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <span id="title">中国象棋</span>
+      <span id="status">红方行棋 · 请走子</span>
+    </header>
+
+    <main id="board-wrap">
+      <canvas id="board"></canvas>
+    </main>
+
+    <footer id="controls">
+      <button id="btn-undo" class="btn">悔棋</button>
+      <div id="difficulty" class="seg" role="group" aria-label="难度">
+        <button class="seg-btn" data-level="easy">入门</button>
+        <button class="seg-btn active" data-level="normal">进阶</button>
+        <button class="seg-btn" data-level="hard">挑战</button>
+      </div>
+      <button id="btn-new" class="btn primary">新局</button>
+    </footer>
+  </div>
+
+  <div id="overlay" class="hidden">
+    <div id="result-card">
+      <div id="result-title">绝杀 · 红方胜</div>
+      <div id="result-sub"></div>
+      <button id="btn-again" class="btn primary">再来一局</button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden">将军！</div>
+
+  <script src="js/rules.js"></script>
+  <script src="js/eval.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

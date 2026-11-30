@@ -1,0 +1,17 @@
+{
+  "name": "中国象棋 · 离线版",
+  "short_name": "中国象棋",
+  "description": "零广告、完全离线的中国象棋 H5 游戏",
+  "lang": "zh-CN",
+  "display": "standalone",
+  "orientation": "portrait",
+  "start_url": "./index.html",
+  "scope": "./",
+  "theme_color": "#f3ecd8",
+  "background_color": "#f3ecd8",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
